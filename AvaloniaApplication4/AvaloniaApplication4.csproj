@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" Version="11.3.6" />
+		<PackageReference Include="Avalonia.Desktop" Version="11.3.6" />
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.6" />
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.6" />
+		<PackageReference Include="Avalonia.Diagnostics" Version="11.3.6">
+			<IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+			<PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<!-- Включение папок как ресурсов -->
+	<ItemGroup>
+		<AvaloniaResource Include="Styles\**" />
+		<AvaloniaResource Include="Images\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<AvaloniaResource Include="ImagesDark\closeIconDark.png" />
+		<AvaloniaResource Include="Styles\Buttons.axaml" />
+		<!-- Добавьте другие файлы стилей здесь -->
+	</ItemGroup>
+	<!-- Явное добавление файлов стилей -->
+</Project>
