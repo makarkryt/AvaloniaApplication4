@@ -1,0 +1,44 @@
+14:59:05 - Тестфвыыыыфффwwwwwwwwwwwwwww
+15:04:34 - Тестфвыыыыфффwwwwwwwwwwwwwww
+15:08:41 - Тестфвыыыыфффwwwwwwwwwwwwwww
+15:09:34 - Тестфвыыыыфффwwwwwwwwwwwwwww
+15:10:25 - Тестфвыыыыфффwwwwwwwwwwwwwww
+15:13:08 - Тестфвыыыыфффwwwwwwwwwwwwwww
+15:13:25 - Тестфвыwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwыыыфффwwwwwwwwwwwwwww
+15:15:52 - Тестфвыwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwыыыфффwwwwwwwwwwwwwww
+15:18:09 - Тестфвыwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwыыыфффwwwwwwwwwwwwwww
+15:18:09 - Файл notes.json не найден!
+15:19:02 - Тестфвыwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwыыыфффwwwwwwwwwwwwwww
+15:19:02 - Файл notes.json не найден!
+15:27:45 - Файл ../../notes.json не найден!
+15:28:16 - Файл ../notes.json не найден!
+15:29:05 - Прочитали JSON: 931 символов
+15:29:05 - Ошибка парсинга JSON: The JSON value could not be converted to AvaloniaApplication4.Models.ItemType. Path: $[0].type | LineNumber: 4 | BytePositionInLine: 22.
+15:29:58 - Файл AvaloniaApplication4\AvaloniaApplication4\notes.json не найден!
+15:30:19 - Файл AvaloniaApplication4\notes.json не найден!
+15:34:43 - Файл AvaloniaApplication4\notes.json не найден!
+15:35:08 - Файл AvaloniaApplication4\notes.json не найден!
+15:35:41 - Прочитали JSON: 931 символов
+15:35:41 - Ошибка парсинга JSON: The JSON value could not be converted to AvaloniaApplication4.Models.ItemType. Path: $[0].type | LineNumber: 4 | BytePositionInLine: 22.
+15:37:58 - Прочитали JSON: 931 символов
+15:37:59 - Загружено 2 элементов
+15:39:13 - Прочитали JSON: 916 символов
+15:39:13 - Загружено 2 элементов
+15:39:45 - Прочитали JSON: 916 символов
+15:39:45 - Загружено 2 элементов
+15:41:02 - Прочитали JSON: 916 символов
+15:41:02 - Загружено 2 элементов
+15:41:08 - Прочитали JSON: 916 символов
+15:41:08 - Загружено 2 элементов
+15:42:23 - Прочитали JSON: 862 символов
+15:42:23 - Загружено 2 элементов
+15:42:30 - Прочитали JSON: 862 символов
+15:42:30 - Загружено 2 элементов
+15:42:34 - Прочитали JSON: 862 символов
+15:42:34 - Загружено 2 элементов
+15:42:55 - Прочитали JSON: 862 символов
+15:42:55 - Загружено 2 элементов
+15:43:52 - Прочитали JSON: 862 символов
+15:43:52 - Загружено 2 элементов
+15:44:01 - Прочитали JSON: 862 символов
+15:44:01 - Загружено 2 элементов

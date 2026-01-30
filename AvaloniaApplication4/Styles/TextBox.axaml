@@ -1,0 +1,35 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Design.PreviewWith>
+    <Border Padding="20">
+      <!-- Add Controls for Previewer Here -->
+		<TextBox Classes="search" Watermark="Введите что-то"/>
+    </Border>
+  </Design.PreviewWith>
+	
+	<Style Selector="TextBox.search">
+		<Setter Property="BorderBrush" Value="#aaa"/>
+		<Setter Property="BorderThickness" Value="2"/>
+		<Setter Property="CornerRadius" Value="4"/>
+	</Style>
+
+	<Style Selector="TextBox.search:pointerover">
+		<Setter Property="BorderBrush" Value="#007ACC"/>
+	</Style>
+
+	<Style Selector="TextBox.search:focus">
+		<Setter Property="BorderBrush" Value="#005A9E"/>
+		<Setter Property="BorderThickness" Value="3"/>
+	</Style>
+	<Style Selector="TextBlock.h5">
+		<Setter Property="FontSize" Value="14"/>
+		<Setter Property="Foreground" Value="#efefef"/>
+	</Style>
+	<Style Selector="TextBlock.h3">
+		<Setter Property="FontSize" Value="18"/>
+		<Setter Property="Foreground" Value="#efefef"/>
+		<Setter Property="Margin" Value="0 8"/>
+	</Style>
+	
+  <!-- Add Styles Here -->
+</Styles>

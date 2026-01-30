@@ -3,45 +3,57 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+		xmlns:vlc="clr-namespace:LibVLCSharp.Avalonia;assembly=LibVLCSharp.Avalonia"
         x:Class="AvaloniaApplication4.MainWindow"
+		xmlns:models="using:AvaloniaApplication4.Models"
         Title="AvaloniaApplication4"
+		x:DataType="vm:MainViewModel"
+        xmlns:vm="using:AvaloniaApplication4.ViewModels"
 		SystemDecorations="None"
 		Background="Transparent"
+		Icon="Images/appIcon.png"
 		>
+	<Window.Styles>
+		<StyleInclude Source="/Styles/Buttons.axaml"/>
+		<StyleInclude Source="/Styles/TextBox.axaml"/>
+	</Window.Styles>
 	<Border BorderBrush="#7480ed"
 			BorderThickness="2"
 			Background="#7480ed"
+			x:Name="BorderWindow"
 			>
-		<Grid ShowGridLines="true"
+		<Grid 
 		  ColumnDefinitions="* 4*"
 		  RowDefinitions="Auto *"
-		  Background="rgba(44, 50, 64)"
-		  
+		  Background="#2c3240"
 		  >
-			<Grid ShowGridLines="True"
+			<Border ZIndex="1" VerticalAlignment="Bottom" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Height="1" Background="#c5c9e5"/>
+			<Border ZIndex="1" HorizontalAlignment="Left" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Width="1" Background="#c5c9e5"/>
+			<Grid
 				  Grid.Row="0"
 				  Grid.Column="0"
 				  Grid.ColumnSpan="2"
 				  ColumnDefinitions="* 4*"
 				  >
+
 				<Grid Grid.Column="1" Grid.Row="0">
 					<DockPanel Grid.Row="0" Grid.Column="0" Margin="4 0 0 0">
 						<StackPanel Spacing="4" DockPanel.Dock="Right" Orientation="Horizontal">
-							<Button Classes ="windows">
+							<Button Classes ="windows" Click="MinusApp">
 								<Image Width="16" Height="16"
-								   Source="/Images/less.png">
+								   Source="Images/less.png">
 
 								</Image>
 							</Button>
-							<Button Classes ="windows">
-								<Image Width="18" Height="18"
-									   Source="/Images/maximize.png">
+							<Button Classes ="windows" Click="MaximizeApp">
+								<Image x:Name="MaximizeIcon" Width="18" Height="18"
+									   Source="Images/maximize.png">
 
 								</Image>
 							</Button>
-							<Button Classes ="windows">
+							<Button Classes ="windows" Click="CloseApp">
 								<Image Width="12" Height="12"
-									   Source="/Images/closeIcon.png">
+									   Source="Images/closeIcon.png">
 									
 								</Image>
 							</Button>
@@ -57,103 +69,178 @@
 							Grid.Row="0" 
 							Orientation="Horizontal"
 							Spacing="4"
+							Margin="4 0"
 							>
 					<Button>+</Button>
-					<Button>+</Button>
-					<Button>+</Button>
+					<Button  Classes="hotLink">
+						<Image
+							   Width="26"
+							   Stretch="Uniform"
+							   Source="Images/statistics.png"
+							   />
+					</Button>
+					<Button Classes="hotLink">
+						<Image
+							   Width="22"
+							   Stretch="Uniform"
+							   Source="Images/graduation-cap.png"
+							   />
+					</Button>
+					<Button  Classes="hotLink">
+						<Image
+							   Width="22"
+							   Stretch="Uniform"
+							   Source="Images/diamond.png"
+							   />
+					</Button>
+					<Button  Classes="hotLink">
+						<Image
+							   Width="22"
+							   Stretch="Uniform"
+							   Source="Images/settingsIcon.png"
+							   />
+					</Button>
 				</StackPanel>
 			</Grid>
-			<Grid ShowGridLines="true"
+			<Grid
 				  Grid.Row="1"
 				  Grid.Column="0"
-				  RowDefinitions="Auto * Auto"
+				  RowDefinitions="Auto 2* * Auto"
 				  ColumnDefinitions="*"
-				  Background="rgba(81, 84, 110)"
+				  Background="#51546e"
 			  >
+				<Border VerticalAlignment="Top" Grid.Column="0" Grid.Row="2" Height="1" Background="#c5c9e5" HorizontalAlignment="Stretch"/>
+				<Border VerticalAlignment="Top" Grid.Column="0" Grid.Row="3" Height="1" Background="#c5c9e5" HorizontalAlignment="Stretch"/>
 				<Grid Grid.Row="1"
-					  ShowGridLines="true"
-					  RowDefinitions="* 12*"
+					  Grid.Column="0"
+					  RowDefinitions="Auto 12*"
 				  >
 					<StackPanel HorizontalAlignment="Center"
 								VerticalAlignment="Center"
 								Orientation="Horizontal"
 								Spacing="2"
 								Grid.Row="0"
+								Classes="workNav"
+								Margin="0 8 0 0"
 							>
 						<Button>
 							<Image
 								   Width="26"
 								   Stretch="Uniform"
-								   Source="Images/medical_16647674.png"/>
+								   Source="Images/add-card.png"/>
 						</Button>
 						<Button>
 							<Image
 								   Width="26"
 								   Stretch="Uniform"
-								   Source="Images/new-folder.png"/>
+								   Source="Images/archive.png"/>
 						</Button>
 						<Button>
 							<Image
 								   Width="26"
 								   Stretch="Uniform"
-								   Source="Images/trends_2903671.png"/>
+								   Source="Images/sorting.png"/>
 						</Button>
 						<Button>
-							<Image
-								   Width="26"
+							<StackPanel VerticalAlignment="Center" Spacing="-4">
+								<Image
+								   Width="16"
 								   Stretch="Uniform"
-								   Source="Images/sort.png"/>
+								   Source="Images/angle-small-up.png"/>
+								<Image
+								   Width="16"
+								   Stretch="Uniform"
+								   Source="Images/angle-small-up.png">
+									<Image.RenderTransform>
+										<RotateTransform Angle="180"/>
+									</Image.RenderTransform>
+								</Image>
+							</StackPanel>
+							
 						</Button>
 						<Button>
 							<Image
 								   Width="20"
 								   Stretch="Uniform"
-								   Source="Images/loupe.png"/>
+								   Source="Images/search (1).png"/>
 						</Button>
 					</StackPanel>
-					<StackPanel Grid.Row="1"
-								Spacing="4"
-								Margin="8"
-							>
-						<Button HorizontalAlignment="Stretch">Название папки</Button>
-						<Button  HorizontalAlignment="Stretch">Название папки</Button>
-						<Button  HorizontalAlignment="Stretch">Название папки</Button>
-						<Button  HorizontalAlignment="Stretch">Название папки</Button>
+					<TextBlock Text="{Binding Items[0].Children[0].Title}"/>
+					<ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+						<Border Grid.Row="1" 
+								BorderBrush="#e0e0e0" 
+								Padding="0 8 0 0"
+								BorderThickness="0,1,0,0">
+							<ScrollViewer>
+								<StackPanel x:Name="NotesPanel"/>
+							</ScrollViewer>
+						</Border>
+					</ScrollViewer>
+					
+				</Grid>
+				<Grid Grid.Column="0" 
+					  Grid.Row="2" 
+					  RowDefinitions="Auto *"
+					  Margin="4"
+					  >
+					<StackPanel Grid.Row="0">
+						<TextBlock Classes="h3" HorizontalAlignment="Center">Hot Folder </TextBlock>
+						<ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+							<StackPanel>
+								<Button Classes="folder" HorizontalAlignment="Stretch">
+									<StackPanel Spacing="0" Orientation="Horizontal">
+										<Image  Width="24" Height="24" Source="/Images/down.png"/>
+										<TextBlock Classes="h5" VerticalAlignment="Center">Задачи по C++</TextBlock>
+									</StackPanel>
+								</Button>
+								<Button Classes="folder" HorizontalAlignment="Stretch">
+									<StackPanel Spacing="0" Orientation="Horizontal">
+										<Image  Width="24" Height="24" Source="/Images/down.png"/>
+										<TextBlock Classes="h5"  VerticalAlignment="Center">Английских язык B2-C1</TextBlock>
+									</StackPanel>
+								</Button>
+							</StackPanel>
+						</ScrollViewer>
+						
 					</StackPanel>
 				</Grid>
-				<DockPanel Grid.Row="2" Grid.Column="0">
-					<Button DockPanel.Dock="Left" Grid.Column="0"
-						Margin="10 0 0 0"
+				<DockPanel Grid.Row="3" Grid.Column="0">
+					<Button
+						Margin="4"
 						HorizontalAlignment="Stretch"
-					
 					>
-						<TextBlock Margin="8 0 0 0">Maki 1.0</TextBlock>
+						<StackPanel Orientation="Horizontal" Spacing="2">
+							<Image  Width="20" Height="20" Source="Images/appIcon.png"/>
+							<TextBlock FontSize="14" Padding="0 0 4 0" Margin="0 2 0 0" VerticalAlignment="Center">Maki 1.0</TextBlock>
+							<!--TODO кривое позиционирование-->
+						</StackPanel>
 					</Button>
 					<StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
-								Margin="4"
-								Spacing="4"
+								Margin="0 4 0 4"
+								Spacing="2"
 								Grid.Column="1"
 								HorizontalAlignment="Right"
 						>
 						<Button HorizontalAlignment="Center"
 							>
-							<Image Height="16"
-							  Width="16"
-							  Source="Images\question-mark.png"
+							<Image Height="20"
+							  Width="20"
+							  Source="Images\questionIcon.png"
 							   Stretch="Uniform"
 						   />
 						</Button>
 						<Button HorizontalAlignment="Center">
-							<Image Height="16"
-								   Width="16"
-								   Source="Images\gear.png"
+							<Image Height="20"
+								   Width="20"
+								   Source="Images\volume.png"
 								   Stretch="Uniform"
 						   />
 						</Button>
+						
 						<Button HorizontalAlignment="Center">
-							<Image Height="36"
-								   Width="36"
-								   Source="Images\nightIcon.gif"
+							<Image Height="26"
+								   Width="26"
+								   Source="Images\weather.png"
 									Stretch="Uniform"
 						   />
 
@@ -162,51 +249,58 @@
 				</DockPanel>
 
 			</Grid>
-			<Grid ShowGridLines="True"
+			<Grid 
 				  RowDefinitions="Auto 8* Auto"
 				  Grid.Column="1"
 				  Grid.Row="1"
 			  >
+				<Grid.Background>
+					<ImageBrush Source="Images/wallpaperbetter.jpg" Stretch="UniformToFill"/>
+				</Grid.Background>
+				
 				<Grid
 					Grid.Row="1"
-					RowDefinitions="2* Auto 2*"
-					ColumnDefinitions="2* Auto 2*"
-					ShowGridLines="True"
+					RowDefinitions=" *"
+					ColumnDefinitions="*"
 				>
-					<Border Padding="8"
-						Grid.Row="1"
-						Grid.Column="1"
-						BorderThickness="4"
-						BorderBrush="#666"
-						CornerRadius="4"
-					>
-						<StackPanel
-						HorizontalAlignment="Center"
-						VerticalAlignment="Center"
-						Spacing="4"
-				>
-							<Button HorizontalAlignment="Stretch">Английский язык B2-C2</Button>
-							<Button HorizontalAlignment="Stretch">Английский язык B2-C2</Button>
-							<Button HorizontalAlignment="Stretch">Английский язык B2-C2</Button>
-						</StackPanel>
-					</Border>
+					<TextBox
+							Margin="0 0 0 200"
+							MinWidth="600"
+							MaxWidth="600"
+							VerticalAlignment="Center"
+							VerticalContentAlignment="Center"
+							Watermark="Глобальный поиск..."
+							Classes="search"
+								/>
 				</Grid>
 				<StackPanel Orientation="Horizontal"
 							Grid.Row="2"
 							HorizontalAlignment="Center"
 							Spacing="2"
 						>
-					<Button Classes="hotLink">Заметки</Button>
-					<Button Classes="hotLink">Расписание</Button>
-					<Button Classes="hotLink">План на 30 дней</Button>
-					<Button Classes="hotLink">Гайды</Button>
-					<Button Classes="hotLink">Стартапы</Button>
-					<Button Classes="hotLink">Учёба</Button>
-					<Button Classes="hotLink">+</Button>
+					<Button Classes="hotLink">
+						<TextBlock>Заметки</TextBlock>
+					</Button>
+					<Button Classes="hotLink">
+						<TextBlock>Расписание</TextBlock>
+						</Button>
+					<Button Classes="hotLink">
+						<TextBlock>План на 30 дней</TextBlock>
+						</Button>
+					<Button Classes="hotLink">
+						<TextBlock>Гайды</TextBlock>
+					</Button>
+					<Button Classes="hotLink">
+						<TextBlock>Стартапы</TextBlock>
+						</Button>
+					<Button Classes="hotLink">
+						<TextBlock>Учёба</TextBlock>
+						</Button>
+					<Button Width="32" Height="32" Classes="hotLink">
+						<TextBlock VerticalAlignment="Center" HorizontalAlignment="Center">+</TextBlock></Button>
 				</StackPanel>
+				
 			</Grid>
 		</Grid>
 	</Border>
-	
-	
 </Window>

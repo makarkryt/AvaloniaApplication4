@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "title": "Рабочие заметки",
+      "type": "Folder",
+      "children": [
+        {
+          "id": "2",
+          "title": "Задачи на неделю",
+          "type": "Note",
+          "content": "1. Завершить проект\n2. Подготовить отчет",
+          "createdDate": "2024-01-20T10:00:00"
+        },
+        {
+          "id": "3",
+          "title": "Проекты",
+          "type": "Folder",
+          "children": [
+            {
+              "id": "4",
+              "title": "Avalonia App",
+              "type": "Note",
+              "content": "Создать дерево заметок",
+              "createdDate": "2024-01-22T14:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Личные заметки",
+      "type": "Folder",
+      "children":  []
+
+    }
+  ]
+}
